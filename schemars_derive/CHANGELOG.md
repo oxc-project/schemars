@@ -7,6 +7,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.8.28](https://github.com/oxc-project/schemars/compare/oxc_schemars_derive-v0.8.27...oxc_schemars_derive-v0.8.28) - 2026-12-21
+
+### Other
+
+- *(derive)* mark generated `JsonSchema` methods `#[inline]` ([#90](https://github.com/oxc-project/schemars/pull/90))
+
 ## [0.8.27](https://github.com/oxc-project/schemars/compare/oxc_schemars_derive-v0.8.26...oxc_schemars_derive-v0.8.27) - 2026-11-14
 
 ### Other
