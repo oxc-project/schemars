@@ -52,26 +52,32 @@ fn derive_json_schema(mut input: syn::DeriveInput, repr: bool) -> syn::Result<To
 
                 #[automatically_derived]
                 impl #impl_generics schemars::JsonSchema for #type_name #ty_generics #where_clause {
+                    #[inline]
                     fn is_referenceable() -> bool {
                         <#ty as schemars::JsonSchema>::is_referenceable()
                     }
 
+                    #[inline]
                     fn schema_name() -> std::string::String {
                         <#ty as schemars::JsonSchema>::schema_name()
                     }
 
+                    #[inline]
                     fn schema_id() -> std::borrow::Cow<'static, str> {
                         <#ty as schemars::JsonSchema>::schema_id()
                     }
 
+                    #[inline]
                     fn json_schema(generator: &mut schemars::r#gen::SchemaGenerator) -> schemars::schema::Schema {
                         <#ty as schemars::JsonSchema>::json_schema(generator)
                     }
 
+                    #[inline]
                     fn _schemars_private_non_optional_json_schema(generator: &mut schemars::r#gen::SchemaGenerator) -> schemars::schema::Schema {
                         <#ty as schemars::JsonSchema>::_schemars_private_non_optional_json_schema(generator)
                     }
 
+                    #[inline]
                     fn _schemars_private_is_option() -> bool {
                         <#ty as schemars::JsonSchema>::_schemars_private_is_option()
                     }
@@ -170,14 +176,17 @@ fn derive_json_schema(mut input: syn::DeriveInput, repr: bool) -> syn::Result<To
             #[automatically_derived]
             #[allow(unused_braces)]
             impl #impl_generics schemars::JsonSchema for #type_name #ty_generics #where_clause {
+                #[inline]
                 fn schema_name() -> std::string::String {
                     #schema_name
                 }
 
+                #[inline]
                 fn schema_id() -> std::borrow::Cow<'static, str> {
                     #schema_id
                 }
 
+                #[inline]
                 fn json_schema(generator: &mut schemars::r#gen::SchemaGenerator) -> schemars::schema::Schema {
                     #schema_expr
                 }

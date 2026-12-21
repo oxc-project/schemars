@@ -95,14 +95,17 @@ fn type_for_schema(with_attr: &WithAttr) -> (syn::Type, Option<TokenStream>) {
                 struct #ty_name;
 
                 impl schemars::JsonSchema for #ty_name {
+                    #[inline]
                     fn is_referenceable() -> bool {
                         false
                     }
 
+                    #[inline]
                     fn schema_name() -> std::string::String {
                         #fn_name.to_string()
                     }
 
+                    #[inline]
                     fn schema_id() -> std::borrow::Cow<'static, str> {
                         std::borrow::Cow::Borrowed(std::concat!(
                             "_SchemarsSchemaWithFunction/",
@@ -112,6 +115,7 @@ fn type_for_schema(with_attr: &WithAttr) -> (syn::Type, Option<TokenStream>) {
                         ))
                     }
 
+                    #[inline]
                     fn json_schema(generator: &mut schemars::r#gen::SchemaGenerator) -> schemars::schema::Schema {
                         #fun(generator)
                     }
